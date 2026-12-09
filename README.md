@@ -17,6 +17,10 @@ O arquivo continua cru no editor nativo do VS Code (modo de edição). Com um cl
 
 A visualização acompanha cada alteração, inclusive as ainda não salvas e as feitas pela IA.
 
+<p align="center">
+  <img src="docs/images/visualizacao.png" width="560" alt="Visualização da nota de exemplo no tema papel: título centralizado, texto justificado em Latin Modern, definição, equação numerada (1), referências cruzadas, teorema em itálico e demonstração com o quadradinho no fim.">
+</p>
+
 A extensão **só lê** os arquivos. Ela grava apenas quando você pede: marcar uma tarefa (opcional), criar uma nota a partir de um link ou exportar HTML.
 
 ## Recursos
