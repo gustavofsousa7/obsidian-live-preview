@@ -2,7 +2,7 @@
   "name": "obsidian-live-preview",
   "displayName": "Obsidian Live Preview",
   "description": "Visualização de Markdown com tipografia de documento LaTeX, matemática MathJax, teoremas, callouts e wikilinks no estilo Obsidian.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "gustavo-local",
   "license": "MIT",
   "author": {

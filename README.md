@@ -65,7 +65,7 @@ Sem o comando `code` no PATH, instale manualmente:
 
 1. Abra a paleta de comandos.
 2. Escolha **Extensions: Install from VSIX...**.
-3. Selecione `obsidian-live-preview-0.1.0.vsix`.
+3. Selecione o arquivo `obsidian-live-preview-<versão>.vsix` gerado.
 
 ## Uso
 

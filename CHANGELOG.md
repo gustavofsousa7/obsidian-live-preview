@@ -1,6 +1,6 @@
 # Registro de mudanças
 
-## Não lançado
+## 0.2.0 — 2026-12-09
 
 - **Largura da página configurável:** nova configuração `obsidianLive.view.pageWidth` (`classic`, `wide` ou `full`) e botão ↔ na barra do painel para alternar. O padrão passa a ser `wide` (40em, cerca de 89 caracteres por linha); a coluna anterior continua disponível como `classic`.
 
