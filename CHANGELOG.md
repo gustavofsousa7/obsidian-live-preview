@@ -1,5 +1,11 @@
 # Registro de mudanças
 
+## 0.2.1 — 2026-12-09
+
+- Primeira versão publicada no Marketplace do VS Code, com o ID `gustavofsousa7.obsidian-live-preview`. Quem instalou a 0.1.0 ou a 0.2.0 pelo `.vsix` (ID `gustavo-local.obsidian-live-preview`) deve desinstalar essa versão antes de instalar a do Marketplace, para não ficar com duas cópias.
+- Aviso no README e na descrição de que o projeto é independente do Obsidian.
+- Categorias do Marketplace: Visualização, Educação e Linguagens de programação.
+
 ## 0.2.0 — 2026-12-09
 
 - **Largura da página configurável:** nova configuração `obsidianLive.view.pageWidth` (`classic`, `wide` ou `full`) e botão ↔ na barra do painel para alternar. O padrão passa a ser `wide` (40em, cerca de 89 caracteres por linha); a coluna anterior continua disponível como `classic`.

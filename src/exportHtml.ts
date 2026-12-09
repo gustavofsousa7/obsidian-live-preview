@@ -55,7 +55,7 @@ export async function exportHtml(
         blocks: result.blocks,
         view: settings.view,
         css,
-        generator: `${GENERATOR} ${vscode.extensions.getExtension('gustavo-local.obsidian-live-preview')?.packageJSON?.version ?? ''}`.trim()
+        generator: `${GENERATOR} ${vscode.extensions.getExtension('gustavofsousa7.obsidian-live-preview')?.packageJSON?.version ?? ''}`.trim()
       });
       await vscode.workspace.fs.writeFile(target!, new TextEncoder().encode(html));
       log.info(`Exportado: ${target!.fsPath} (${(html.length / 1024).toFixed(0)} KB).`);

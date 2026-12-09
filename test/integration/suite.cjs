@@ -27,7 +27,7 @@ exports.run = async function run() {
   const original = fs.readFileSync(showcase, 'utf8');
   // Compare URIs, not paths: VS Code writes the drive letter in lower case.
   const isShowcase = (uri) => uri.toString() === vscode.Uri.file(showcase).toString();
-  const ext = vscode.extensions.getExtension('gustavo-local.obsidian-live-preview');
+  const ext = vscode.extensions.getExtension('gustavofsousa7.obsidian-live-preview');
   assert.ok(ext, 'extensão não encontrada');
   const api = await ext.activate();
   const { manager } = api;

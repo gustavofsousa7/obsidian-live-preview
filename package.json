@@ -1,9 +1,9 @@
 {
   "name": "obsidian-live-preview",
   "displayName": "Obsidian Live Preview",
-  "description": "Visualização de Markdown com tipografia de documento LaTeX, matemática MathJax, teoremas, callouts e wikilinks no estilo Obsidian.",
-  "version": "0.2.0",
-  "publisher": "gustavo-local",
+  "description": "Visualização de Markdown com tipografia de documento LaTeX, matemática MathJax, teoremas, callouts e wikilinks no estilo Obsidian. Projeto independente, sem vínculo com o Obsidian.",
+  "version": "0.2.1",
+  "publisher": "gustavofsousa7",
   "license": "MIT",
   "author": {
     "name": "Gustavo de Sousa",
@@ -22,7 +22,9 @@
     "vscode": "^1.146.0"
   },
   "categories": [
-    "Other"
+    "Visualization",
+    "Education",
+    "Programming Languages"
   ],
   "main": "./dist/extension.js",
   "scripts": {
@@ -32,7 +34,7 @@
     "lint": "eslint . && tsc --noEmit -p .",
     "test": "vitest run",
     "test:integration": "node esbuild.mjs && node test/integration/runTest.mjs",
-    "package": "vsce package --no-dependencies --allow-missing-repository",
+    "package": "vsce package --no-dependencies",
     "install:local": "node scripts/install-local.mjs",
     "vscode:prepublish": "node esbuild.mjs --production"
   },
@@ -80,7 +82,10 @@
     "mathjax",
     "preview",
     "wikilinks",
-    "theorem"
+    "theorem",
+    "math",
+    "typography",
+    "notes"
   ],
   "icon": "media/icon.png",
   "galleryBanner": {

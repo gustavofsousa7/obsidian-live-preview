@@ -26,7 +26,7 @@ A extensão **só lê** os arquivos. Ela grava apenas quando você pede: marcar 
 ## Recursos
 
 - **Página com cara de LaTeX:**
-  - coluna central de cerca de 73 caracteres por linha e fundo cor de papel;
+  - coluna central de largura ajustável (cerca de 89 caracteres por linha no padrão) e fundo cor de papel;
   - recuo de parágrafo e títulos em negrito;
   - bloco de título `\maketitle` a partir do frontmatter;
   - três temas: papel, escuro e o tema do VS Code;
@@ -52,6 +52,12 @@ A extensão **só lê** os arquivos. Ela grava apenas quando você pede: marcar 
 - **Mais:** notas de rodapé ao fim da seção, `==destaque==`, `#tags`, `%%comentários%%` ocultos, tarefas ☐/☑, realce de sintaxe nos blocos de código, sumário clicável, exportação para um HTML autossuficiente.
 
 ## Instalação
+
+Pelo VS Code: abra o painel de Extensões (`Ctrl+Shift+X`), procure **Obsidian Live Preview** e clique em **Install**. A página da extensão no Marketplace é https://marketplace.visualstudio.com/items?itemName=gustavofsousa7.obsidian-live-preview.
+
+Cada versão também fica nas *releases* do GitHub como arquivo `.vsix`, para instalar pela paleta de comandos com **Extensions: Install from VSIX...**.
+
+### A partir do código-fonte
 
 Na pasta do projeto:
 
@@ -211,5 +217,7 @@ As fontes Latin Modern Roman e Latin Modern Mono, embutidas em `media/fonts/`, s
 - cópia incluída: `media/fonts/GUST-FONT-LICENSE.txt`
 
 As fórmulas são compostas com MathJax (Apache 2.0).
+
+Este é um projeto independente, sem vínculo com o Obsidian nem com a empresa que o desenvolve. "Obsidian" é marca de seus respectivos donos e aparece aqui só para indicar a sintaxe de notas com que a extensão é compatível.
 
 O código da extensão está sob a licença MIT (arquivo `LICENSE`).

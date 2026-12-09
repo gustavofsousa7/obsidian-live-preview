@@ -64,7 +64,7 @@ if (!skipTests) {
 }
 
 // `vsce package` runs the production build (vscode:prepublish) before packaging.
-run('npx', ['@vscode/vsce', 'package', '--no-dependencies', '--allow-missing-repository', '--out', vsix]);
+run('npx', ['@vscode/vsce', 'package', '--no-dependencies', '--out', vsix]);
 
 const code = findCode();
 if (!code) {
