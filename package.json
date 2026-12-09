@@ -252,6 +252,21 @@
           "description": "Tema da visualização. Também pode ser trocado pelo botão de tema do painel.",
           "order": 1
         },
+        "obsidianLive.view.pageWidth": {
+          "type": "string",
+          "enum": [
+            "classic",
+            "wide",
+            "full"
+          ],
+          "default": "wide",
+          "enumDescriptions": [
+            "Coluna estreita, como um livro: cerca de 73 caracteres por linha.",
+            "Coluna larga: cerca de 89 caracteres por linha (40em).",
+            "Ocupa a largura do painel, com margens proporcionais à janela."
+          ],
+          "description": "Largura da coluna de texto. Também pode ser trocada pelo botão de largura do painel."
+        },
         "obsidianLive.view.fontSize": {
           "type": "number",
           "default": 17,

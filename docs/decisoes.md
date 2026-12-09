@@ -35,6 +35,7 @@ Registro das provas de conceito, das escolhas feitas durante a construção e do
 ## Tipografia
 
 - **Largura da coluna: 33em, não 40em.** O pedido traz "cerca de 40 em" e "65 a 75 caracteres por linha", que não são compatíveis com o Latin Modern Roman a 17 px. Medido no painel: 33em dá 561 px de texto e cerca de 73 caracteres por linha; 40em daria 680 px e cerca de 89. Prevaleceu a contagem de caracteres, que é o objetivo tipográfico. A largura é a variável CSS `--measure` em `media/view.css`.
+- **Largura configurável (depois da 0.1.0).** No uso real, a coluna de 33em pareceu estreita em painéis largos. Passou a haver a configuração `obsidianLive.view.pageWidth` e um botão no painel: `classic` (33em, ~73 caracteres), `wide` (40em, ~89, o novo padrão, que é o valor do pedido original) e `full` (ocupa o painel, com margens de 5% da janela). A impressão continua sem margens extras.
 - **Teoremas:** estilo padrão `rule` (filete fino à esquerda e fundo muito leve); `plain` e `box` estão em `obsidianLive.view.theoremStyle`. Demonstrações e soluções ficam sempre sem moldura, com ∎ à direita.
 - **Marcadores de lista:** •, –, ∗ por nível; numeração 1., (a), i.
 - **Impressão:** `@media print` com margens A4, sem a barra do painel, evitando quebrar equações, teoremas e tabelas.

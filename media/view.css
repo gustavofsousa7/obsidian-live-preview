@@ -208,6 +208,22 @@ body {
   font-size: var(--base-size);
 }
 
+/* Column width (obsidianLive.view.pageWidth): classic ~73, wide ~89 characters per line. */
+body.width-wide {
+  --measure: 40em;
+}
+
+body.width-full {
+  --measure: none;
+}
+
+@media screen {
+  body.width-full .page {
+    padding-left: max(2.2em, 5vw);
+    padding-right: max(2.2em, 5vw);
+  }
+}
+
 .page {
   box-sizing: content-box;
   max-width: var(--measure);

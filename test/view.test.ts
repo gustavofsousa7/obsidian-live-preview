@@ -39,11 +39,13 @@ describe('view settings', () => {
   it('builds body classes and style', () => {
     expect(bodyClasses({ ...DEFAULT_VIEW, interactiveTasks: true })).toEqual([
       'theme-paper',
+      'width-wide',
       'para-indent',
       'thmstyle-rule',
       'interactive-tasks'
     ]);
     expect(bodyClasses({ ...DEFAULT_VIEW, hostHyphenation: false })).toContain('hyph-auto');
+    expect(bodyClasses({ ...DEFAULT_VIEW, pageWidth: 'full' })).toContain('width-full');
     const style = bodyStyle({ ...DEFAULT_VIEW, fontSize: 20, calloutColors: { Note: '1, 2, 3', 'bad}': 'red', tip: 'x;y' } });
     expect(style).toBe('--base-size: 20px; --callout-note: rgb(1, 2, 3); --callout-bad: red');
   });

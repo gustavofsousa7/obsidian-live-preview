@@ -14,8 +14,20 @@ export const THEME_LABELS: Record<ThemeName, string> = {
   vscode: 'Tema do VS Code'
 };
 
+export type PageWidth = 'classic' | 'wide' | 'full';
+
+export const PAGE_WIDTHS: readonly PageWidth[] = ['classic', 'wide', 'full'];
+
+export const PAGE_WIDTH_LABELS: Record<PageWidth, string> = {
+  classic: 'Clássica',
+  wide: 'Larga',
+  full: 'Ajustada à janela'
+};
+
 export interface ViewSettings {
   theme: ThemeName;
+  /** Width of the text column: classic (~73 characters per line), wide (~89) or the whole panel. */
+  pageWidth: PageWidth;
   /** Body size in px. */
   fontSize: number;
   paragraphStyle: ParagraphStyle;
@@ -30,6 +42,7 @@ export interface ViewSettings {
 
 export const DEFAULT_VIEW: ViewSettings = {
   theme: 'paper',
+  pageWidth: 'wide',
   fontSize: 17,
   paragraphStyle: 'indent',
   theoremStyle: 'rule',
@@ -68,7 +81,7 @@ export function cssColor(value: unknown): string | null {
 
 /** Classes of <body> for these settings. */
 export function bodyClasses(view: ViewSettings): string[] {
-  const out = [`theme-${view.theme}`, `para-${view.paragraphStyle}`, `thmstyle-${view.theoremStyle}`];
+  const out = [`theme-${view.theme}`, `width-${view.pageWidth}`, `para-${view.paragraphStyle}`, `thmstyle-${view.theoremStyle}`];
   if (view.interactiveTasks) out.push('interactive-tasks');
   if (!view.hostHyphenation) out.push('hyph-auto');
   return out;

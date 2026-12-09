@@ -7,7 +7,7 @@
  * - copies formulas as their LaTeX source.
  */
 import type { BlockPayload, HostMessage, InitData, PersistedState, ScrollTarget, TocEntry, ViewMessage } from './protocol';
-import { bodyClasses, bodyStyle, clampFontSize, THEMES, THEME_LABELS, type ViewSettings } from './viewSettings';
+import { bodyClasses, bodyStyle, clampFontSize, THEMES, THEME_LABELS, PAGE_WIDTHS, PAGE_WIDTH_LABELS, type ViewSettings } from './viewSettings';
 
 interface VsCodeApi {
   postMessage(message: unknown): void;
@@ -399,13 +399,15 @@ function updateToolbar(message?: string): void {
   (toolbar.querySelector('.font-size') as HTMLElement).textContent = String(state.view.fontSize);
   const themeButton = toolbar.querySelector('[data-action="theme"]') as HTMLElement;
   themeButton.title = `Tema: ${THEME_LABELS[state.view.theme]} (clique para trocar)`;
+  const widthButton = toolbar.querySelector('[data-action="width"]') as HTMLElement;
+  widthButton.title = `Largura: ${PAGE_WIDTH_LABELS[state.view.pageWidth]} (clique para trocar)`;
   if (message !== undefined) {
     notice.textContent = message;
     notice.hidden = !message;
   }
 }
 
-const OUR_CLASS = /^(theme-|para-|thmstyle-|interactive-tasks$|hyph-auto$)/;
+const OUR_CLASS = /^(theme-|width-|para-|thmstyle-|interactive-tasks$|hyph-auto$)/;
 
 function applyView(view: ViewSettings): void {
   state.view = view;
@@ -478,6 +480,14 @@ toolbar.addEventListener('click', (e) => {
       applyView({ ...state.view, fontSize: size });
       scrollToLine(line);
       post({ type: 'setFontSize', size });
+      break;
+    }
+    case 'width': {
+      const next = PAGE_WIDTHS[(PAGE_WIDTHS.indexOf(state.view.pageWidth) + 1) % PAGE_WIDTHS.length];
+      const line = lineAtTop();
+      applyView({ ...state.view, pageWidth: next });
+      scrollToLine(line);
+      post({ type: 'setPageWidth', width: next });
       break;
     }
     case 'theme': {

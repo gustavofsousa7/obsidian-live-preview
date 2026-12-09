@@ -140,6 +140,9 @@ export class PreviewManager implements PanelHost, vscode.WebviewPanelSerializer,
       case 'setFontSize':
         void this.setOverride({ fontSize: message.size });
         break;
+      case 'setPageWidth':
+        void this.setOverride({ pageWidth: message.width });
+        break;
     }
   }
 
@@ -444,6 +447,7 @@ export class PreviewManager implements PanelHost, vscode.WebviewPanelSerializer,
     const o = { ...this.overrides() };
     if (e.affectsConfiguration('obsidianLive.view.theme')) delete o.theme;
     if (e.affectsConfiguration('obsidianLive.view.fontSize')) delete o.fontSize;
+    if (e.affectsConfiguration('obsidianLive.view.pageWidth')) delete o.pageWidth;
     void this.context.globalState.update(OVERRIDES_KEY, o);
     this.cachedSettings = readSettings(o);
     if (e.affectsConfiguration('obsidianLive.math.macros') || e.affectsConfiguration('obsidianLive.math.macrosFile')) this.applyMacros();

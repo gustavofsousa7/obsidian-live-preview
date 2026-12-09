@@ -73,6 +73,7 @@ export type ViewMessage =
   | { type: 'navigate'; direction: 'back' | 'forward' }
   | { type: 'edit' }
   | { type: 'setTheme'; theme: ViewSettings['theme'] }
+  | { type: 'setPageWidth'; width: ViewSettings['pageWidth'] }
   | { type: 'setFontSize'; size: number }
   | { type: 'loadSection'; index: number }
   | { type: 'probe'; hyphensAuto: boolean; fonts: string[] }

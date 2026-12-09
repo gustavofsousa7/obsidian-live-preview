@@ -30,6 +30,7 @@ A extensão **só lê** os arquivos. Ela grava apenas quando você pede: marcar 
   - recuo de parágrafo e títulos em negrito;
   - bloco de título `\maketitle` a partir do frontmatter;
   - três temas: papel, escuro e o tema do VS Code;
+  - três larguras de página: clássica, larga e ajustada à janela;
   - impressão em A4 sem quebrar equações, teoremas e tabelas.
 - **Matemática (MathJax 3, SVG):**
   - fórmulas `$…$` e `$$…$$` com as regras do Obsidian (`custa $5 e $10` não vira fórmula);
@@ -75,7 +76,7 @@ Sem o comando `code` no PATH, instale manualmente:
 | Ir ao trecho no editor | duplo clique na visualização |
 | Abrir uma nota ligada | clique no wikilink (abre em visualização); `Ctrl+clique` abre no editor |
 | Voltar / avançar entre notas | botões da barra do painel ou `Alt+←` / `Alt+→` |
-| Sumário, tamanho da fonte, tema | botões da barra do painel |
+| Sumário, tamanho da fonte, largura da página, tema | botões da barra do painel |
 | Copiar fórmulas | `Ctrl+C` copia o LaTeX com `$`; botão direito numa fórmula › **Copiar LaTeX** copia só o TeX |
 | Exportar | **Obsidian Live: Exportar HTML** (gera o `.html` ao lado da nota e o abre no navegador, de onde se imprime em PDF) |
 | Ver o registro | **Obsidian Live: Mostrar registro** (Saída › Obsidian Live) |
@@ -122,6 +123,7 @@ Todas ficam em **Configurações › Extensões › Obsidian Live Preview** (pre
 | Configuração | Padrão | O que faz |
 | --- | --- | --- |
 | `view.theme` | `paper` | Tema: `paper`, `dark` ou `vscode` (segue o tema do VS Code) |
+| `view.pageWidth` | `wide` | Largura da coluna: `classic` (~73 caracteres por linha), `wide` (~89) ou `full` (ocupa o painel); também pelo botão ↔ do painel |
 | `view.fontSize` | `17` | Tamanho do texto em pixels (também pelos botões − e +) |
 | `view.paragraphStyle` | `indent` | `indent` (recuo, como no LaTeX) ou `spaced` (espaço entre parágrafos) |
 | `view.numberSections` | `false` | Numera os títulos: 1, 1.1, 1.1.1 |
@@ -156,7 +158,7 @@ Todas ficam em **Configurações › Extensões › Obsidian Live Preview** (pre
 | `editor.links` | `true` | Wikilinks clicáveis no editor |
 | `maxLines` | `20000` | Acima disso, o arquivo é composto por seção, sob demanda |
 
-O tema e o tamanho da fonte escolhidos pelos botões do painel valem até a configuração correspondente ser alterada.
+O tema, a largura e o tamanho da fonte escolhidos pelos botões do painel valem até a configuração correspondente ser alterada.
 
 ## Desempenho
 

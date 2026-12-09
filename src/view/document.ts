@@ -6,7 +6,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import type { Block } from '../render/types';
 import { escapeHtml } from '../render/pipeline';
-import { bodyClasses, bodyStyle, THEME_LABELS, type ViewSettings } from './viewSettings';
+import { bodyClasses, bodyStyle, THEME_LABELS, PAGE_WIDTH_LABELS, type ViewSettings } from './viewSettings';
 
 /** Adds `data-block`, `data-line` and `data-end` to the root element of a block's HTML. */
 export function blockElementHtml(block: Pick<Block, 'id' | 'line' | 'endLine' | 'html'>): string {
@@ -26,6 +26,7 @@ const ICONS = {
   toc: '<path d="M4 6h16M4 12h16M4 18h10"/>',
   minus: '<path d="M5 12h14"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
+  width: '<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>',
   theme: '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',
   edit: '<path d="M15.5 4.5l4 4L8 20H4v-4z"/><path d="M13.5 6.5l4 4"/>'
 };
@@ -79,6 +80,7 @@ export function buildShellHtml(o: ShellOptions): string {
 <button type="button" data-action="font-dec" title="Diminuir a fonte" aria-label="Diminuir a fonte">${icon('minus')}</button>
 <span class="font-size" aria-live="polite">${o.view.fontSize}</span>
 <button type="button" data-action="font-inc" title="Aumentar a fonte" aria-label="Aumentar a fonte">${icon('plus')}</button>
+<button type="button" data-action="width" title="Largura: ${PAGE_WIDTH_LABELS[o.view.pageWidth]} (clique para trocar)" aria-label="Trocar a largura da página">${icon('width')}</button>
 <button type="button" data-action="theme" title="Tema: ${theme} (clique para trocar)" aria-label="Trocar o tema">${icon('theme')}</button>
 <button type="button" data-action="edit" title="Voltar à edição (Ctrl+Alt+V)" aria-label="Voltar à edição">${icon('edit')}</button>
 </header>

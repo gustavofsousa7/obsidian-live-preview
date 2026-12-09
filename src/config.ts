@@ -10,7 +10,7 @@ import type {
   TheoremNumbering,
   TheoremStyle
 } from './render/types';
-import { clampFontSize, DEFAULT_VIEW, THEMES, type ThemeName, type ViewSettings } from './view/viewSettings';
+import { clampFontSize, DEFAULT_VIEW, THEMES, type ThemeName, type ViewSettings, PAGE_WIDTHS, type PageWidth } from './view/viewSettings';
 
 export const SECTION = 'obsidianLive';
 
@@ -38,6 +38,7 @@ function bool(value: unknown, fallback: boolean): boolean {
 /** Overrides chosen in the view toolbar (theme, size); cleared when the setting itself changes. */
 export interface ViewOverrides {
   theme?: ThemeName;
+  pageWidth?: PageWidth;
   fontSize?: number;
 }
 
@@ -74,6 +75,7 @@ export function readSettings(overrides: ViewOverrides = {}, scope?: vscode.Uri):
   const colors = c.get('callouts.colors');
   const view: ViewSettings = {
     theme: overrides.theme ?? pick<ThemeName>(c.get('view.theme'), THEMES, DEFAULT_VIEW.theme),
+    pageWidth: overrides.pageWidth ?? pick<PageWidth>(c.get('view.pageWidth'), PAGE_WIDTHS, DEFAULT_VIEW.pageWidth),
     fontSize: clampFontSize(overrides.fontSize ?? (Number(c.get('view.fontSize')) || DEFAULT_VIEW.fontSize)),
     paragraphStyle: pick<ParagraphStyle>(c.get('view.paragraphStyle'), ['indent', 'spaced'], 'indent'),
     theoremStyle: pick<TheoremStyle>(c.get('view.theoremStyle'), ['plain', 'rule', 'box'], 'rule'),
