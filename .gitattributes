@@ -1,0 +1,6 @@
+# Normalize text files to LF in the repository; Windows checkouts may use CRLF.
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.woff2 binary
+*.vsix binary

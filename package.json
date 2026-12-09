@@ -1,0 +1,525 @@
+{
+  "name": "obsidian-live-preview",
+  "displayName": "Obsidian Live Preview",
+  "description": "Visualização de Markdown com tipografia de documento LaTeX, matemática MathJax, teoremas, callouts e wikilinks no estilo Obsidian.",
+  "version": "0.1.0",
+  "publisher": "gustavo-local",
+  "license": "MIT",
+  "author": {
+    "name": "Gustavo de Sousa",
+    "url": "https://github.com/gustavofsousa7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gustavofsousa7/obsidian-live-preview.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gustavofsousa7/obsidian-live-preview/issues"
+  },
+  "homepage": "https://github.com/gustavofsousa7/obsidian-live-preview#readme",
+  "private": true,
+  "engines": {
+    "vscode": "^1.146.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit -p .",
+    "lint": "eslint . && tsc --noEmit -p .",
+    "test": "vitest run",
+    "test:integration": "node esbuild.mjs && node test/integration/runTest.mjs",
+    "package": "vsce package --no-dependencies --allow-missing-repository",
+    "install:local": "node scripts/install-local.mjs",
+    "vscode:prepublish": "node esbuild.mjs --production"
+  },
+  "dependencies": {
+    "github-slugger": "^2.0.0",
+    "hast-util-raw": "^9.2.2",
+    "hast-util-sanitize": "^5.0.2",
+    "hast-util-to-html": "^9.0.7",
+    "hyphen": "^1.14.1",
+    "lowlight": "^3.3.0",
+    "mathjax-full": "^3.2.2",
+    "mdast-util-from-markdown": "^2.1.0",
+    "mdast-util-to-hast": "^13.2.2",
+    "mdast-util-to-string": "^4.0.0",
+    "micromark-factory-space": "^2.1.0",
+    "micromark-util-character": "^2.1.1",
+    "micromark-util-types": "^2.0.3",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.2.0",
+    "vfile": "^6.0.3",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/hast": "^3.0.5",
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^22.20.7",
+    "@types/unist": "^3.0.3",
+    "@types/vscode": "^1.146.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  },
+  "keywords": [
+    "markdown",
+    "obsidian",
+    "latex",
+    "mathjax",
+    "preview",
+    "wikilinks",
+    "theorem"
+  ],
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#fdfcf8",
+    "theme": "light"
+  },
+  "activationEvents": [
+    "onLanguage:markdown",
+    "onWebviewPanel:obsidianLive.preview"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "obsidianLive.toggle",
+        "title": "Alternar edição e visualização",
+        "category": "Obsidian Live",
+        "icon": "$(book)"
+      },
+      {
+        "command": "obsidianLive.openBeside",
+        "title": "Abrir visualização ao lado",
+        "category": "Obsidian Live",
+        "icon": "$(split-horizontal)"
+      },
+      {
+        "command": "obsidianLive.edit",
+        "title": "Voltar à edição",
+        "category": "Obsidian Live",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "obsidianLive.exportHtml",
+        "title": "Exportar HTML",
+        "category": "Obsidian Live",
+        "icon": "$(export)"
+      },
+      {
+        "command": "obsidianLive.copyLatex",
+        "title": "Copiar LaTeX",
+        "category": "Obsidian Live"
+      },
+      {
+        "command": "obsidianLive.back",
+        "title": "Voltar (histórico de notas)",
+        "category": "Obsidian Live",
+        "icon": "$(arrow-left)"
+      },
+      {
+        "command": "obsidianLive.forward",
+        "title": "Avançar (histórico de notas)",
+        "category": "Obsidian Live",
+        "icon": "$(arrow-right)"
+      },
+      {
+        "command": "obsidianLive.refresh",
+        "title": "Reindexar notas e recompor visualizações",
+        "category": "Obsidian Live"
+      },
+      {
+        "command": "obsidianLive.showOutput",
+        "title": "Mostrar registro",
+        "category": "Obsidian Live"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "obsidianLive.toggle",
+          "when": "resourceLangId == markdown",
+          "group": "navigation@-1"
+        },
+        {
+          "command": "obsidianLive.edit",
+          "when": "activeWebviewPanelId == 'obsidianLive.preview'",
+          "group": "navigation@-1"
+        },
+        {
+          "command": "obsidianLive.openBeside",
+          "when": "resourceLangId == markdown",
+          "group": "1_obsidianLive@1"
+        },
+        {
+          "command": "obsidianLive.exportHtml",
+          "when": "resourceLangId == markdown || activeWebviewPanelId == 'obsidianLive.preview'",
+          "group": "1_obsidianLive@2"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "obsidianLive.toggle",
+          "when": "resourceLangId == markdown",
+          "group": "1_obsidianLive@1"
+        },
+        {
+          "command": "obsidianLive.openBeside",
+          "when": "resourceLangId == markdown",
+          "group": "1_obsidianLive@2"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "obsidianLive.toggle",
+          "when": "resourceLangId == markdown",
+          "group": "navigation@90"
+        }
+      ],
+      "webview/context": [
+        {
+          "command": "obsidianLive.copyLatex",
+          "when": "webviewId == 'obsidianLive.preview' && webviewSection == 'math'",
+          "group": "navigation@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "obsidianLive.toggle",
+          "when": "editorLangId == markdown || activeWebviewPanelId == 'obsidianLive.preview'"
+        },
+        {
+          "command": "obsidianLive.openBeside",
+          "when": "editorLangId == markdown || activeWebviewPanelId == 'obsidianLive.preview'"
+        },
+        {
+          "command": "obsidianLive.edit",
+          "when": "activeWebviewPanelId == 'obsidianLive.preview'"
+        },
+        {
+          "command": "obsidianLive.exportHtml",
+          "when": "editorLangId == markdown || activeWebviewPanelId == 'obsidianLive.preview'"
+        },
+        {
+          "command": "obsidianLive.copyLatex",
+          "when": "false"
+        },
+        {
+          "command": "obsidianLive.back",
+          "when": "activeWebviewPanelId == 'obsidianLive.preview'"
+        },
+        {
+          "command": "obsidianLive.forward",
+          "when": "activeWebviewPanelId == 'obsidianLive.preview'"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "obsidianLive.toggle",
+        "key": "ctrl+alt+v",
+        "mac": "cmd+alt+v",
+        "when": "(editorLangId == markdown && editorTextFocus) || activeWebviewPanelId == 'obsidianLive.preview'"
+      }
+    ],
+    "configuration": {
+      "title": "Obsidian Live Preview",
+      "properties": {
+        "obsidianLive.view.theme": {
+          "type": "string",
+          "enum": [
+            "paper",
+            "dark",
+            "vscode"
+          ],
+          "enumDescriptions": [
+            "Papel claro (#fdfcf8) com tinta quase preta, como um livro impresso.",
+            "Fundo escuro com tinta clara.",
+            "Cores do tema atual do VS Code."
+          ],
+          "default": "paper",
+          "description": "Tema da visualização. Também pode ser trocado pelo botão de tema do painel.",
+          "order": 1
+        },
+        "obsidianLive.view.fontSize": {
+          "type": "number",
+          "default": 17,
+          "minimum": 11,
+          "maximum": 32,
+          "description": "Tamanho do texto, em pixels. Também ajustável pelos botões − e + do painel.",
+          "order": 2
+        },
+        "obsidianLive.view.paragraphStyle": {
+          "type": "string",
+          "enum": [
+            "indent",
+            "spaced"
+          ],
+          "enumDescriptions": [
+            "Recuo na primeira linha a partir do segundo parágrafo, sem espaço entre parágrafos (como no LaTeX).",
+            "Parágrafos separados por um espaço, sem recuo."
+          ],
+          "default": "indent",
+          "description": "Separação entre parágrafos.",
+          "order": 3
+        },
+        "obsidianLive.view.numberSections": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Numera os títulos (1, 1.1, 1.1.1), como `\\section` no LaTeX.",
+          "order": 4
+        },
+        "obsidianLive.view.theoremNumbering": {
+          "type": "string",
+          "enum": [
+            "shared",
+            "separate",
+            "bySection"
+          ],
+          "enumDescriptions": [
+            "Uma contagem comum por família: teoremas, lemas, proposições e corolários compartilham a mesma sequência.",
+            "Uma contagem para cada tipo de ambiente.",
+            "Contagem compartilhada e reiniciada em cada seção (Teorema 2.1)."
+          ],
+          "default": "shared",
+          "description": "Numeração dos ambientes de teorema.",
+          "order": 5
+        },
+        "obsidianLive.view.theoremStyle": {
+          "type": "string",
+          "enum": [
+            "plain",
+            "rule",
+            "box"
+          ],
+          "enumDescriptions": [
+            "Apenas o cabeçalho e o corpo, como no amsthm.",
+            "Um filete fino à esquerda.",
+            "Filete à esquerda e fundo muito leve."
+          ],
+          "default": "rule",
+          "description": "Aparência dos ambientes de teorema (as demonstrações ficam sempre sem moldura).",
+          "order": 6
+        },
+        "obsidianLive.view.frontmatter": {
+          "type": "string",
+          "enum": [
+            "card",
+            "hidden"
+          ],
+          "enumDescriptions": [
+            "Mostra as propriedades YAML num quadro recolhível abaixo do título.",
+            "Oculta as propriedades; título, autor e data continuam compondo o cabeçalho."
+          ],
+          "default": "card",
+          "markdownDescription": "Exibição do frontmatter YAML. Os campos `title`, `author` e `date` formam o cabeçalho, como `\\maketitle`.",
+          "order": 7
+        },
+        "obsidianLive.view.strictLineBreaks": {
+          "type": "boolean",
+          "default": false,
+          "description": "Quebras de linha estritas (Markdown padrão): uma quebra simples no texto não quebra a linha na visualização. Desativado, segue o padrão do Obsidian e mantém cada quebra.",
+          "order": 8
+        },
+        "obsidianLive.view.interactiveTasks": {
+          "type": "boolean",
+          "default": false,
+          "description": "Permite marcar e desmarcar tarefas clicando na caixa na visualização. Isso altera o arquivo .md (salvo automaticamente se ele não tinha alterações pendentes).",
+          "order": 9
+        },
+        "obsidianLive.view.syncScroll": {
+          "type": "boolean",
+          "default": true,
+          "description": "Sincroniza a rolagem entre o editor e a visualização aberta ao lado.",
+          "order": 10
+        },
+        "obsidianLive.view.updateDelay": {
+          "type": "number",
+          "default": 150,
+          "minimum": 0,
+          "maximum": 2000,
+          "description": "Pausa, em milissegundos, entre a última alteração do texto e a atualização da visualização.",
+          "order": 11
+        },
+        "obsidianLive.view.openByDefault": {
+          "type": "boolean",
+          "default": false,
+          "description": "Abre os arquivos Markdown diretamente no modo de visualização.",
+          "order": 12
+        },
+        "obsidianLive.view.openByDefaultGlobs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "Padrões glob de arquivos que abrem diretamente no modo de visualização, mesmo com `#obsidianLive.view.openByDefault#` desativado. Exemplo: `**/Aulas/**/*.md`.",
+          "order": 13
+        },
+        "obsidianLive.view.replaceEditorTab": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ao alternar para a visualização, fecha a aba do editor do mesmo arquivo para que a visualização ocupe o lugar dela. A aba nunca é fechada se houver alterações não salvas.",
+          "order": 14
+        },
+        "obsidianLive.math.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Compõe as fórmulas com MathJax. Desativado, as fórmulas aparecem como texto TeX.",
+          "order": 20
+        },
+        "obsidianLive.math.numbering": {
+          "type": "string",
+          "enum": [
+            "labeled",
+            "all",
+            "off"
+          ],
+          "enumDescriptions": [
+            "Numera apenas as linhas com \\label.",
+            "Numera todas as linhas de equações em destaque, exceto ambientes com * e linhas com \\notag.",
+            "Não numera automaticamente."
+          ],
+          "default": "labeled",
+          "markdownDescription": "Numeração das equações em destaque. Um `\\tag{...}` do autor é sempre mostrado e não consome número.",
+          "order": 21
+        },
+        "obsidianLive.math.numberBySection": {
+          "type": "boolean",
+          "default": false,
+          "description": "Numera as equações por seção: (2.3) em vez de (7).",
+          "order": 22
+        },
+        "obsidianLive.math.macros": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 3
+              }
+            ]
+          },
+          "markdownDescription": "Macros TeX globais, somadas às do arquivo de macros. Exemplo: `{ \"R\": \"\\\\mathbb{R}\", \"norm\": [\"\\\\left\\\\lVert #1 \\\\right\\\\rVert\", 1] }`.",
+          "order": 23
+        },
+        "obsidianLive.math.macrosFile": {
+          "type": "string",
+          "default": "macros.tex",
+          "markdownDescription": "Arquivo com `\\newcommand`, `\\renewcommand`, `\\def`, `\\DeclareMathOperator` e `\\newenvironment`, procurado na raiz das pastas do workspace (ou caminho absoluto). Vazio desativa.",
+          "order": 24
+        },
+        "obsidianLive.theorems.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ambientes de teorema escritos como callouts: [!teorema], [!lema], [!definicao], [!demonstracao] etc. (também em inglês).",
+          "order": 30
+        },
+        "obsidianLive.callouts.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Callouts do Obsidian (> [!note], > [!tip]-, …), com ícone e dobra.",
+          "order": 31
+        },
+        "obsidianLive.callouts.colors": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "type": "string"
+          },
+          "markdownDescription": "Cores dos callouts por tipo, em `r, g, b`, `#hex`, `rgb()` ou `hsl()`. Exemplo: `{ \"note\": \"68, 138, 255\", \"warning\": \"#e0a000\" }`.",
+          "order": 32
+        },
+        "obsidianLive.wikilinks.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Wikilinks [[nota]], [[nota#Seção]], [[nota|apelido]] na visualização e no editor.",
+          "order": 40
+        },
+        "obsidianLive.embeds.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Embeds ![[nota]], ![[nota#Seção]], ![[imagem.png]] e ![[arquivo.pdf]].",
+          "order": 41
+        },
+        "obsidianLive.highlight.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Realce ==texto==.",
+          "order": 42
+        },
+        "obsidianLive.tags.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Tags #assunto em versalete discreto.",
+          "order": 43
+        },
+        "obsidianLive.comments.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Oculta os comentários %%…%% na visualização.",
+          "order": 44
+        },
+        "obsidianLive.codeHighlight.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Realce de sintaxe nos blocos de código.",
+          "order": 45
+        },
+        "obsidianLive.hyphenation.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Hifenização em português no texto justificado.",
+          "order": 46
+        },
+        "obsidianLive.footnotes.endOfSection": {
+          "type": "boolean",
+          "default": true,
+          "description": "Coloca as notas de rodapé ao fim da seção em que são citadas. Desativado, ficam todas ao fim do documento.",
+          "order": 47
+        },
+        "obsidianLive.editor.diagnostics": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Avisos no editor para rótulos duplicados e referências (`\\eqref`, `\\ref`) sem destino.",
+          "order": 50
+        },
+        "obsidianLive.editor.completion": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Sugestões ao digitar `[[` (notas, títulos após `#`, blocos após `#^`) e `\\eqref{` (rótulos).",
+          "order": 51
+        },
+        "obsidianLive.editor.links": {
+          "type": "boolean",
+          "default": true,
+          "description": "Torna os wikilinks clicáveis no editor (Ctrl+clique abre a nota).",
+          "order": 52
+        },
+        "obsidianLive.maxLines": {
+          "type": "number",
+          "default": 20000,
+          "minimum": 500,
+          "description": "Acima deste número de linhas, a visualização compõe o arquivo por seção, sob demanda, conforme a rolagem.",
+          "order": 60
+        }
+      }
+    }
+  }
+}

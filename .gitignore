@@ -1,0 +1,18 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.vsix
+
+# Test and tooling caches
+.vscode-test/
+.cache/
+coverage/
+*.cpuprofile
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
