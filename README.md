@@ -1,5 +1,9 @@
 # Obsidian Live Preview
 
+[![CI](https://github.com/gustavofsousa7/obsidian-live-preview/actions/workflows/ci.yml/badge.svg)](https://github.com/gustavofsousa7/obsidian-live-preview/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/gustavofsousa7/obsidian-live-preview)](https://github.com/gustavofsousa7/obsidian-live-preview/releases/latest)
+[![Licença: MIT](https://img.shields.io/github/license/gustavofsousa7/obsidian-live-preview)](LICENSE)
+
 Leia suas notas Markdown no VS Code como um texto matemático composto em LaTeX, no espírito do Obsidian, sem sair do editor em que a IA trabalha.
 
 O arquivo continua cru no editor nativo do VS Code (modo de edição). Com um clique, `Ctrl+Alt+V` ou um comando, a mesma nota aparece composta (modo de visualização):
